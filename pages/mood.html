@@ -1,0 +1,57 @@
+<div id="page-mood" class="page active">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Tracker Mood</div>
+        <div class="page-sub">Catat dan pantau kondisi emosionalmu setiap hari</div>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">+ Tambah Entri</button>
+    </div>
+
+    <div class="filter-bar" style="margin-bottom: 12px; gap: 8px;">
+      <button class="filter-btn active" id="moodTimeFilterAktif" onclick="setMoodTimeFilter('Aktif')">🕒 Aktif (2 Minggu Terakhir)</button>
+      <button class="filter-btn" id="moodTimeFilterArsip" onclick="setMoodTimeFilter('Arsip')" style="background: rgba(107, 92, 231, 0.1); border: 1px dashed var(--purple); color: var(--purple);">🗄️ Arsip (> 2 Minggu)</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMood(this,'Semua')">Semua</button>
+      <button class="filter-btn" onclick="filterMood(this,'Senang')">😊 Senang</button>
+      <button class="filter-btn" onclick="filterMood(this,'Tenang')">😌 Tenang</button>
+      <button class="filter-btn" onclick="filterMood(this,'Cemas')">😰 Cemas</button>
+      <button class="filter-btn" onclick="filterMood(this,'Sedih')">😢 Sedih</button>
+      <button class="filter-btn" onclick="filterMood(this,'Lelah')">😴 Lelah</button>
+      <div class="search-box">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="moodSearch" oninput="searchMood(this.value)" placeholder="Cari catatan mood...">
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <div class="card-title" style="margin-bottom:2px;">Grafik Mood — 14 Hari Terakhir</div>
+          <div style="font-size:12px; color:var(--text3);">Line chart menunjukkan tren mood, bar transparan menunjukkan level mood harian.</div>
+        </div>
+      </div>
+      <div id="moodInsightCards" style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px;"></div>
+      <div style="display:flex; align-items:flex-end; gap:5px; min-height:220px; padding-top:10px;" id="moodChart2"></div>
+    </div>
+
+    <div class="card">
+      <table class="rekap-table" id="moodTable">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Jam</th>
+            <th>Mood</th>
+            <th>Skor</th>
+            <th>Emosi</th>
+            <th>Jam Tidur</th>
+            <th>Aktivitas</th>
+            <th>Catatan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="moodTableBody"></tbody>
+      </table>
+    </div>
+  </div>

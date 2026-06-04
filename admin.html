@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard - PulihKu</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/admin.css"></head><body>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="sidebar-brand">
+      <span>🌿</span> PulihKu Admin
+    </div>
+    
+    <div class="sidebar-menu">
+      <div class="nav-item active" onclick="switchTab('overview', this)">
+        <span>📊</span> Ringkasan
+      </div>
+      <div class="nav-item" onclick="switchTab('users', this)">
+        <span>👥</span> Manajemen User
+      </div>
+      <div class="nav-item" onclick="switchTab('bank', this)">
+        <span>📂</span> Bank Soal
+      </div>
+      <div class="nav-item" onclick="switchTab('add', this)">
+        <span>📝</span> Tambah Soal
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <div class="admin-avatar" id="admin-initial">A</div>
+        <div>
+          <div class="admin-name" id="admin-username">Admin</div>
+          <div style="font-size:11px; color:#94A3B8;">Role: Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">Keluar Panel</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <div class="header-area">
+      <div class="page-title" id="main-title">Ringkasan Sistem</div>
+      <div class="page-sub" id="main-sub">Laporan umum status database PulihKu.</div>
+    </div>
+
+    <!-- TAB: OVERVIEW -->
+    <div id="admin-content"></div></main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/admin.js"></script></body></html>

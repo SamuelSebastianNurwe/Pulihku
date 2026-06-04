@@ -1,0 +1,57 @@
+<div id="tab-add" class="page-tab active">
+      <div class="form-container">
+        <form id="add-quiz-form" onsubmit="saveQuestion(event)">
+          <input type="hidden" id="edit-quiz-id" value="">
+          
+          <div class="form-group">
+            <label class="form-label" for="quiz-category">Kategori Modul</label>
+            <select id="quiz-category" class="form-input" required>
+              <option value="Anxiety">Anxiety</option>
+              <option value="Teknik">Teknik Napas 4-7-8</option>
+              <option value="Tidur">Tidur Berkualitas</option>
+              <option value="Self-care">Self-care (Pola Pikir Positif)</option>
+              <option value="Stres">Mengelola Stres Kerja</option>
+              <option value="Relasi">Komunikasi Asertif Relasi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="quiz-question">Pertanyaan Analisis (Level C4)</label>
+            <textarea id="quiz-question" class="form-input" style="min-height: 100px; resize: vertical;" placeholder="Tuliskan skenario studi kasus atau pertanyaan analisis..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="opt-0">Pilihan A (Index 0)</label>
+            <input type="text" id="opt-0" class="form-input" placeholder="Tulis jawaban pilihan A" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="opt-1">Pilihan B (Index 1)</label>
+            <input type="text" id="opt-1" class="form-input" placeholder="Tulis jawaban pilihan B" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="opt-2">Pilihan C (Index 2)</label>
+            <input type="text" id="opt-2" class="form-input" placeholder="Tulis jawaban pilihan C" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="opt-3">Pilihan D (Index 3)</label>
+            <input type="text" id="opt-3" class="form-input" placeholder="Tulis jawaban pilihan D" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="quiz-key">Kunci Jawaban Benar</label>
+            <select id="quiz-key" class="form-input" required>
+              <option value="0">Pilihan A</option>
+              <option value="1">Pilihan B</option>
+              <option value="2">Pilihan C</option>
+              <option value="3">Pilihan D</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-save" id="btn-submit-quiz">Simpan Soal Baru</button>
+          <button type="button" class="btn-save" style="background:#64748B; display:none;" id="btn-cancel-edit" onclick="resetQuizForm()">Batal Edit</button>
+        </form>
+      </div>
+    </div>

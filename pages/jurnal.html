@@ -1,0 +1,21 @@
+<div id="page-jurnal" class="page active">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Jurnal Harian</div>
+        <div class="page-sub">Catatan harian yang sudah kamu tulis · Tulis jurnal baru dari Dashboard</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterJurnal(this,'Semua')">Semua (2 Minggu)</button>
+      <button class="filter-btn" onclick="filterJurnal(this,'Minggu Ini')">Minggu Ini</button>
+      <button class="filter-btn" onclick="filterJurnal(this,'Minggu Lalu')">Minggu Lalu</button>
+      <button class="filter-btn" onclick="filterJurnal(this,'Arsip')" style="background: rgba(107, 92, 231, 0.1); border: 1px dashed var(--purple); color: var(--purple);">🗄️ Arsip (> 2 Minggu)</button>
+      <div class="search-box">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="jurnalSearch" oninput="searchJurnal(this.value)" placeholder="Cari jurnal...">
+      </div>
+    </div>
+
+    <div class="journal-list" id="jurnalList"></div>
+  </div>

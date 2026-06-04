@@ -1,0 +1,92 @@
+<div id="page-dashboard" class="page active">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Selamat pagi, Arya ☀️</div>
+        <div class="page-sub" id="dashSubTitle">Bagaimana perasaanmu hari ini?</div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif">
+          🔔 Notifikasi
+          <div class="notif-dot"></div>
+        </div>
+        <!-- Input Jurnal dipindahkan ke Dashboard -->
+        <button class="btn btn-ghost journal-write-btn" onclick="openJurnalModal()">✍ Tulis Jurnal</button>
+        <button class="btn btn-primary" onclick="openModal()">+ Check-in Mood</button>
+      </div>
+    </div>
+
+    <!-- Stat Cards (3 kolom, streak dihapus) -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--purple-light);">😊</div>
+        <div class="stat-num" id="dashAvgMood">0.0</div>
+        <div class="stat-label">Rata-rata mood minggu ini</div>
+        <div class="stat-change stat-up">↑ Rata-rata dari DB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--blue-light);">📚</div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Modul diselesaikan</div>
+        <div class="stat-change stat-up">↑ Modul edukasi aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--amber-light);">✍️</div>
+        <div class="stat-num" id="dashJournals">0</div>
+        <div class="stat-label">Entri jurnal bulan ini</div>
+        <div class="stat-change stat-up">↑ Seluruh jurnal bulan ini</div>
+      </div>
+    </div>
+
+    <!-- Grafik Jurnal + Korelasi Mood -->
+    <div style="margin-bottom:16px;">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div class="card-title" style="margin-bottom:2px;">Grafik Jurnal & Mood — 7 Hari Terakhir</div>
+            <div style="font-size:12px; color:var(--text3);">Menampilkan hubungan kebiasaan journaling dengan rata-rata mood harian.</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="filter-btn active" id="chartFilterNow" onclick="setChartWeek(0)">Minggu Ini</button>
+            <button class="filter-btn" id="chartFilterLast" onclick="setChartWeek(1)">Minggu Lalu</button>
+          </div>
+        </div>
+
+        <div id="journalCorrelationStats" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;"></div>
+        <div class="chart-time-legend">
+          <span><span class="legend-dot" style="background:var(--purple);"></span>Bar ungu = rata-rata mood</span>
+          <span><span class="legend-dot" style="background:var(--teal);"></span>Titik hijau = ada jurnal</span>
+          <span><span class="legend-dot" style="background:var(--surface2); border:1px solid var(--border);"></span>Titik abu = belum ada jurnal</span>
+          <span style="margin-left:auto; font-size:11px; color:var(--text3);">Angka di atas titik = jumlah jurnal</span>
+        </div>
+        <div class="mood-chart" id="moodChart" style="height:170px; gap:8px; align-items:flex-end;"></div>
+        <div id="moodChartDayLabels" style="display:flex; justify-content:space-around; margin-top:8px; padding:0 2px;"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Jurnal Terbaru -->
+      <div class="card">
+        <div class="card-title">Jurnal Terbaru</div>
+        <div class="journal-list" id="dashJournalList">
+          <!-- Diisi otomatis secara dinamis melalui Javascript -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lanjutkan Belajar</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:var(--purple-light); border-radius:var(--radius-sm); padding:14px; cursor:pointer;" onclick="showPage('edukasi')">
+            <div style="font-size:24px; margin-bottom:8px;">🧠</div>
+            <div style="font-size:14px; font-weight:500; color:var(--purple); margin-bottom:4px;">Teknik Napas 4-7-8</div>
+            <div style="font-size:12px; color:var(--purple); opacity:0.7; margin-bottom:8px;">Sedang berjalan · 60% selesai</div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:60%"></div></div>
+          </div>
+          <div style="background:var(--teal-light); border-radius:var(--radius-sm); padding:14px; cursor:pointer;" onclick="showPage('edukasi')">
+            <div style="font-size:24px; margin-bottom:8px;">🌙</div>
+            <div style="font-size:14px; font-weight:500; color:var(--teal); margin-bottom:4px;">Tidur Berkualitas</div>
+            <div style="font-size:12px; color:var(--teal); opacity:0.7;">Belum dimulai · 10 menit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

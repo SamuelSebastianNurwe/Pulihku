@@ -1,0 +1,26 @@
+<div id="tab-bank" class="page-tab active">
+      <div class="filter-bar" id="bank-categories">
+        <button class="filter-btn active" onclick="loadCategoryQuestions('Anxiety', this)">Anxiety</button>
+        <button class="filter-btn" onclick="loadCategoryQuestions('Teknik', this)">Teknik Napas</button>
+        <button class="filter-btn" onclick="loadCategoryQuestions('Tidur', this)">Tidur Berkualitas</button>
+        <button class="filter-btn" onclick="loadCategoryQuestions('Self-care', this)">Self-care</button>
+        <button class="filter-btn" onclick="loadCategoryQuestions('Stres', this)">Mengelola Stres</button>
+        <button class="filter-btn" onclick="loadCategoryQuestions('Relasi', this)">Komunikasi Relasi</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 40%;">Pertanyaan (C4)</th>
+              <th style="width: 35%;">Pilihan Jawaban</th>
+              <th style="width: 10%; text-align:center;">Kunci</th>
+              <th style="width: 15%; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="questions-table-body">
+            <tr><td colspan="4" style="text-align:center;">Memuat kuis...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
